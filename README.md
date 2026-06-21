@@ -1,11 +1,5 @@
-# COSC2759 Assignment 1
-## Notes App - CI Pipeline
-- Full Name/Names: **Hiba Ansari**
-- Student ID/IDs: **s4100892**
+# Notes App - CI Pipeline
 
-## 1. Assignment Completion
-
-### 1.1 Pass Tasks
 - Lint, unit testing, code coverage, artifact generation <br>
   <img src="/img/pass-tasks.png" style="height: 70px;"/> <br>
   <img src="/img/pass-tasks-CI.png" style="height: 70px;"/>
@@ -14,12 +8,10 @@
   <img src="/img/git-branches.png" style="height: 70px;"/> <br>
   <img src="/img/PRs.png" style="height: 70px;"/>
       
-### 1.2 Credit Tasks
 - Artifacts generated only on main branch <br>
   <img src="/img/main-artifact.png" style="height: 70px;"/> <br>
   <img src="/img/no-artifact.png" style="height: 70px;"/> <br>
       
-### 1.3 Distinction Tasks
 - CI triggering when change occurs to any branch <br>
 
     - main branch: <br>
@@ -40,7 +32,6 @@
     - feature/documentation branch: <br>
   <img src="/img/documentation-workflows.png" style="height: 70px;"/> <br>
       
-### 1.4 High Distinction Tasks
 - Integration tests <br>
   <img src="/img/integration-CI.png" style="height: 70px;"/> <br>
   <img src="/img/integration-job-info.png" style="height: 70px;"/> <br>
