@@ -1,0 +1,40 @@
+===== Problem Analysis =====
+- YeetCode Inc. is stated to be immature with DevOps, including the use of version control and effective collaboration with others. 
+- Employees had to continuously send a single zip file for their application, and were heavily reliant on their lead developer's machine. 
+- This disorganised workflow was the cause of missed deadlines, potentially impacting company reputation.
+- Lack of robust debugging/testing techniques caused a multitude of bugs to manifest, leading to increased customer support calls.
+
+All in all, the lack of effective collaboration and testing methods must be tackled to reduce dependencies on others and help with better debugging.
+
+===== Solution Explanation and Justification =====
+- To combat the lack of effective collaboration and testing methods, a Continuous Integration (CI) pipeline was built and updated to GitHub.
+- This would hopefully introduce the development team to a highly known collaborative, version control system which would eliminate a multitude of communication, 
+  collaborative and overall development hindrances. 
+- The development team could assign more specific roles to themselves, create separate GitHub branches and work at their own paces without relying on sending or 
+  receiving a single file anymore. 
+- Additionally, the pipeline would assist their development process by automatically testing their application as they further develop it, and returning artifacts 
+  for their reference. This would also help the entire development team overcome their learning curve, as progress would still be quick while allowing them to learn 
+  more about DevOps practices through these new implementations.
+
+===== CI Explanation =====
+The CI is separated into 4 jobs, each sequentially running specific scripts:
+1. 'linting'
+    - Installs all required dependencies such as npm, then executes scripts to run linter which checks for code quality.
+
+2. 'unit-testing'
+    - Installs the same dependencies and runs unit testing scripts.
+        - These tests validate the input given to the application.
+    - After the job is done, an artifact will be generated if changes are made to the Main branch (regardless if the job was a success or not).
+
+3. 'integration-testing'
+    - Installs the same dependencies and runs integration testing scripts.
+        - These tests programmatically test the application's API.
+
+4. 'e2e-testing'
+    - Installs the same dependencies and executes a command to download Playwright browsers (Chromium, Firefox, Webkit).
+    - A commands then starts the application server, after which the end-to-end testing script is run. 
+        - These tests see if the application functions as expected from the user interface.
+    - If the Main branch is changed and the tests failed, the build is broken and an artifact is generated. 
+
+All scripts are run on Ubuntu version 22.04, which was chosen as it is compatible with Playwright version 1.52.
+    - The Playwright version had to be changed as the old version failed to install all required dependencies.
